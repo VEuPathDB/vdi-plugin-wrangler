@@ -35,8 +35,8 @@ wrangle <- function(input_dir) {
     entity_from_file(
       input_file,
       name = "phenotype",
-      display_name = "Phenotype",
-      display_name_plural = "Phenotypes",
+      display_name = "Gene",
+      display_name_plural = "Genes",
       preprocess_fn = function(data) {
         user_column_names <<- names(data)
         if (length(user_column_names) == 0 || user_column_names[1] != "gene") {
