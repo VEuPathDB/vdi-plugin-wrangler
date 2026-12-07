@@ -181,10 +181,10 @@ ARG APICOMMONDATA_COMMIT_HASH=bc7995f0d43d9a51e42dfa8ca74ff9f211007602 \
 COPY bin/buildGus.bash /usr/bin/buildGus.bash
 RUN /usr/bin/buildGus.bash
 
-ARG LIB_VDI_PLUGIN_EDA_GIT_REF=e5f76e128687cd33a5faf84b6df05074e7fa35de
+ARG VDI_LIB_PLUGIN_EDA_GIT_REF=98a3af02f9ec911c94094972d7de882daf4a2dcf 
 RUN git clone https://github.com/VEuPathDB/vdi-lib-plugin-eda.git \
     && cd vdi-lib-plugin-eda \
-    && git checkout ${LIB_VDI_PLUGIN_EDA_GIT_REF} \
+    && git checkout ${VDI_LIB_PLUGIN_EDA_GIT_REF} \
     && mkdir /opt/veupathdb/bin \
     && cp bin/* /opt/veupathdb/bin
 
@@ -212,10 +212,18 @@ RUN R -e "for (i in 1:3) { \
 RUN R -e "install.packages('this.path'); \
   if (!requireNamespace('this.path', quietly=TRUE)) quit(status=1)"
 
-ARG LIB_PERL_GIT_COMMIT_SHA=9140a27dd476b6caaface44dd4cd797cabcaca93
+# DBI UTILS
+ARG LIB_PERL_DBI_UTILS_VERSION=1.1.1
+RUN mkdir -p /opt/veupathdb/lib/perl \
+  && cd /opt/veupathdb/lib/perl \
+  && wget -q https://github.com/VEuPathDB/lib-perl-dbi-utils/releases/download/v${LIB_PERL_DBI_UTILS_VERSION}/dbi-utils-v${LIB_PERL_DBI_UTILS_VERSION}.zip -O utils.zip \
+  && unzip -qq utils.zip \
+  && rm utils.zip
+
+ARG VDI_LIB_PERL_GIT_COMMIT_SHA=609cb995fa95a936c90e44ff3db04a71c61a4fc5
 RUN git clone https://github.com/VEuPathDB/vdi-lib-perl-utils.git \
   && cd vdi-lib-perl-utils \
-  && git checkout ${LIB_PERL_GIT_COMMIT_SHA} \
+  && git checkout ${VDI_LIB_PERL_GIT_COMMIT_SHA} \
   && mkdir -p /opt/veupathdb/lib/perl /opt/veupathdb/bin \
   && cp lib/perl/*.pm /opt/veupathdb/lib/perl \
   && rm -rf vdi-lib-perl-utils
