@@ -181,7 +181,7 @@ ARG APICOMMONDATA_COMMIT_HASH=bc7995f0d43d9a51e42dfa8ca74ff9f211007602 \
 COPY bin/buildGus.bash /usr/bin/buildGus.bash
 RUN /usr/bin/buildGus.bash
 
-ARG VDI_LIB_PLUGIN_EDA_GIT_REF=bb0af3178b159bbd2655731feb2099d47270c1ca 
+ARG VDI_LIB_PLUGIN_EDA_GIT_REF=ab98bfae1eaa5a08db072acda7947fb316387548 
 RUN git clone https://github.com/VEuPathDB/vdi-lib-plugin-eda.git \
     && cd vdi-lib-plugin-eda \
     && git checkout ${VDI_LIB_PLUGIN_EDA_GIT_REF} \
