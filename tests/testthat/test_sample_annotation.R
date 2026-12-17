@@ -137,7 +137,7 @@ test_that("a first-attempt llm_api_error recovered by the retry produces a valid
     }
     inner_json <- as.character(jsonlite::toJSON(ann_for(ids), auto_unbox = TRUE))
     outer_json <- as.character(jsonlite::toJSON(
-      list(content = list(list(text = inner_json))),
+      list(content = list(list(type = "text", text = inner_json))),
       auto_unbox = TRUE
     ))
     structure(list(status_code = 200L, content = charToRaw(outer_json)), class = "response")
@@ -227,7 +227,7 @@ test_that("a mixed API-outage-then-bad-content failure still lands on the transf
       }
       inner_json <- as.character(jsonlite::toJSON(ann_for(c("S1", "S9")), auto_unbox = TRUE))
       outer_json <- as.character(jsonlite::toJSON(
-        list(content = list(list(text = inner_json))), auto_unbox = TRUE
+        list(content = list(list(type = "text", text = inner_json))), auto_unbox = TRUE
       ))
       structure(list(status_code = 200L, content = charToRaw(outer_json),
                      url = "https://api.anthropic.com/v1/messages", headers = list()),
