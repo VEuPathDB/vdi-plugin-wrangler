@@ -74,7 +74,8 @@ The system is extensible via datatype-specific wrangler scripts:
 - Each datatype has its own wrangler in `lib/R/wrangle-<datatype>.R`
 - Each wrangler must export a `wrangle(input_dir)` function that returns a study object
 - The datatype is determined from `vdi-meta.json` in the input directory (defaults to "phenotype")
-- Available datatypes: `phenotype`, `stf`, `isasimple`, `rnaseqrc`
+- Available datatypes: `phenotype`, `stf`, `relational`, `isasimple`, `rnaseqrc`
+- `relational` is currently a rebrand of `stf`: `lib/R/wrangle-relational.R` just sources `wrangle-stf.R`. Replace that with real code when validation diverges.
 
 **Phenotype Wrangler** (`lib/R/wrangle-phenotype.R`):
 - Expects exactly one `.txt`, `.tsv` or `.csv` file
