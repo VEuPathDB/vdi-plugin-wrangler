@@ -176,7 +176,7 @@ assert <- function(study, output_dir) {
 }
 ```
 
-**Current count**: 280 passing tests (including assert.R assertions for encoding and for rnaseq-rc entity shape/stable_id checks).
+**Current count**: 487 passing tests (including assert.R assertions for encoding and for rnaseq-rc entity shape/stable_id checks).
 
 ### Adding a New Datatype
 
