@@ -220,7 +220,7 @@ RUN mkdir -p /opt/veupathdb/lib/perl \
   && unzip -qq utils.zip \
   && rm utils.zip
 
-ARG VDI_LIB_PERL_GIT_COMMIT_SHA=fa856e67099926eddaed1d34ab2ecc2dff419a02
+ARG VDI_LIB_PERL_GIT_COMMIT_SHA=615bc40d6a0e2e3769600475ab5f3c9ef3b896e9
 RUN git clone https://github.com/VEuPathDB/vdi-lib-perl-utils.git \
   && cd vdi-lib-perl-utils \
   && git checkout ${VDI_LIB_PERL_GIT_COMMIT_SHA} \
