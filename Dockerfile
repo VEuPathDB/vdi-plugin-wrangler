@@ -213,14 +213,14 @@ RUN R -e "install.packages('this.path'); \
   if (!requireNamespace('this.path', quietly=TRUE)) quit(status=1)"
 
 # DBI UTILS
-ARG LIB_PERL_DBI_UTILS_VERSION=1.1.1
+ARG LIB_PERL_DBI_UTILS_VERSION=1.1.2
 RUN mkdir -p /opt/veupathdb/lib/perl \
   && cd /opt/veupathdb/lib/perl \
   && wget -q https://github.com/VEuPathDB/lib-perl-dbi-utils/releases/download/v${LIB_PERL_DBI_UTILS_VERSION}/dbi-utils-v${LIB_PERL_DBI_UTILS_VERSION}.zip -O utils.zip \
   && unzip -qq utils.zip \
   && rm utils.zip
 
-ARG VDI_LIB_PERL_GIT_COMMIT_SHA=609cb995fa95a936c90e44ff3db04a71c61a4fc5
+ARG VDI_LIB_PERL_GIT_COMMIT_SHA=fa856e67099926eddaed1d34ab2ecc2dff419a02
 RUN git clone https://github.com/VEuPathDB/vdi-lib-perl-utils.git \
   && cd vdi-lib-perl-utils \
   && git checkout ${VDI_LIB_PERL_GIT_COMMIT_SHA} \
